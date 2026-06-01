@@ -9,8 +9,10 @@ import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo/constants";
 
 export function LoginForm({
   searchParams,
+  dbReady = true,
 }: {
   searchParams: Promise<{ callbackUrl?: string; error?: string }>;
+  dbReady?: boolean;
 }) {
   const params = use(searchParams);
   const router = useRouter();
@@ -37,7 +39,11 @@ export function LoginForm({
     setPending(false);
 
     if (result?.error) {
-      setError("Invalid email or password.");
+      setError(
+        dbReady
+          ? "Invalid email or password."
+          : "Database not configured. Add DATABASE_URL in Vercel and redeploy."
+      );
       return;
     }
 
@@ -70,7 +76,12 @@ export function LoginForm({
         />
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button
+        type="submit"
+        disabled={pending || !dbReady}
+        className="w-full"
+        title={!dbReady ? "Connect a database in Vercel first" : undefined}
+      >
         {pending ? "Signing in…" : "Sign in"}
       </Button>
     </form>

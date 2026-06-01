@@ -6,7 +6,7 @@ const isPostgres =
 
 if (!isPostgres) {
   console.log(
-    "Skipping db push: DATABASE_URL is not PostgreSQL (set a Postgres URL on Vercel)."
+    "Skipping db push: no PostgreSQL DATABASE_URL (add Neon/Supabase URL on Vercel to enable demo login)."
   );
   process.exit(0);
 }
