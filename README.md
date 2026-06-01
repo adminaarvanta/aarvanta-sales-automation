@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FlowReach — Sales & Customer Automation
 
-## Getting Started
+AI-powered customer acquisition and communication platform for SMEs. Built with **Next.js 16**, **Prisma (SQLite)**, **Auth.js**, and **OpenAI** (optional).
 
-First, run the development server:
+## What's included (production-ready demo)
+
+| Module | Features |
+|--------|----------|
+| **Auth** | Email/password login, protected dashboard, JWT sessions |
+| **CRM** | Leads, pipeline statuses, AI lead scoring, notes, tags |
+| **Conversations** | Multi-channel inbox, manual + AI replies, suggest/auto-reply |
+| **Campaigns** | Activate, pause, complete campaigns with metrics |
+| **Appointments** | Book demos linked to leads |
+| **AI Agents** | Toggle calling / WhatsApp / follow-up agents |
+| **Webhooks** | WhatsApp Cloud API + Twilio inbound (ready for real keys) |
+| **Demo tools** | Simulate inbound messages from Settings |
+
+Without API keys, the app runs in **demo AI mode** (smart canned responses + heuristic scoring).
+
+## Quick start
 
 ```bash
+cd sales-automation
+npm install
+npm run db:setup    # creates SQLite DB + seeds demo data
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| URL | Purpose |
+|-----|---------|
+| http://localhost:3000 | Marketing site |
+| http://localhost:3000/login | Sign in |
+| http://localhost:3000/dashboard | App (after login) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Demo credentials
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Email:** `demo@flowreach.app`
+- **Password:** `demo1234`
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env` (a working `.env` is created on setup):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET="your-32-char-secret"
+NEXTAUTH_URL="http://localhost:3000"
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Optional — enables live AI & external channels
+OPENAI_API_KEY=
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_PHONE_NUMBER=
+WHATSAPP_VERIFY_TOKEN=flowreach_verify_token
+WHATSAPP_ACCESS_TOKEN=
+```
 
-## Deploy on Vercel
+Restart the dev server after changing `.env`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Try the full flow (no external APIs)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Sign in with demo credentials.
+2. Open **Settings → Simulate inbound message** — send a WhatsApp test message.
+3. Open **Conversations** — see the thread; if Maya (WhatsApp agent) is enabled, an **AI auto-reply** is sent.
+4. Use **AI suggest reply** or **Send as AI** on any thread.
+5. **Leads** → open a lead → **AI rescore**.
+6. **Appointments** → **Book appointment**.
+7. **Campaigns** → **Activate** / **Pause** a campaign.
+
+## Webhooks (when you add real keys)
+
+| Endpoint | Service |
+|----------|---------|
+| `GET/POST /api/webhooks/whatsapp` | Meta WhatsApp Cloud API |
+| `POST /api/webhooks/twilio` | Twilio SMS/voice inbound |
+
+WhatsApp verification uses `WHATSAPP_VERIFY_TOKEN` (default: `flowreach_verify_token`).
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Run production build |
+| `npm run db:setup` | Push schema + seed database |
+| `npm run db:seed` | Re-seed demo data |
+
+## Project structure
+
+```
+prisma/schema.prisma   # SQLite models
+prisma/seed.ts         # Demo workspace + data
+src/auth.ts            # Auth.js config
+src/middleware.ts      # Protect /dashboard
+src/lib/data/store.ts # Data access layer
+src/lib/ai/            # OpenAI + demo fallbacks
+src/app/api/           # Webhooks + demo inbound API
+```
+
+## Deploy notes
+
+1. Switch `DATABASE_URL` to PostgreSQL for production.
+2. Set a strong `AUTH_SECRET`.
+3. Add `OPENAI_API_KEY`, Twilio, and WhatsApp env vars.
+4. Point Meta/Twilio webhooks to your deployed URLs.
+
+## Tech stack
+
+- Next.js 16 (App Router, Server Actions)
+- Prisma 5 + SQLite
+- Auth.js (NextAuth v5) credentials provider
+- Tailwind CSS 4
+- OpenAI SDK (optional)

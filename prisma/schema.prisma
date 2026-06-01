@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  timezone  String   @default("Europe/London")
+  createdAt DateTime @default(now())
+  users     User[]
+  leads     Lead[]
+  campaigns Campaign[]
+  appointments Appointment[]
+  aiAgents  AiAgent[]
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  workspaceId  String
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now())
+}
+
+model Lead {
+  id            String     @id @default(cuid())
+  workspaceId   String
+  workspace     Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name          String
+  email         String
+  phone         String
+  company       String?
+  status        String     @default("new")
+  source        String     @default("manual")
+  score         Int        @default(30)
+  tags          String     @default("[]")
+  notes         String     @default("")
+  assignedTo    String?
+  lastContactAt DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  conversations Conversation[]
+  appointments  Appointment[]
+
+  @@index([workspaceId])
+}
+
+model Conversation {
+  id            String    @id @default(cuid())
+  leadId        String
+  lead          Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  channel       String
+  lastMessageAt DateTime  @default(now())
+  unreadCount   Int       @default(0)
+  messages      Message[]
+
+  @@index([leadId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  direction      String
+  content        String
+  channel        String
+  sentAt         DateTime     @default(now())
+  isAiGenerated  Boolean      @default(false)
+
+  @@index([conversationId])
+}
+
+model Campaign {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name        String
+  status      String    @default("draft")
+  channel     String
+  audience    String
+  sent        Int       @default(0)
+  opened      Int       @default(0)
+  replied     Int       @default(0)
+  scheduledAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([workspaceId])
+}
+
+model Appointment {
+  id              String   @id @default(cuid())
+  workspaceId     String
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  leadId          String
+  lead            Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  title           String
+  scheduledAt     DateTime
+  durationMinutes Int      @default(30)
+  status          String   @default("scheduled")
+  notes           String?
+
+  @@index([workspaceId])
+  @@index([leadId])
+}
+
+model AiAgent {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name            String
+  type            String
+  enabled         Boolean   @default(true)
+  description     String
+  callsHandled    Int?
+  messagesHandled Int?
+
+  @@index([workspaceId])
+}
