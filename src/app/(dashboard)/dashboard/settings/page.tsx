@@ -153,7 +153,7 @@ export default async function SettingsPage() {
             <CardBody className="text-sm text-slate-600">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 font-medium text-indigo-600 hover:text-indigo-500"
+                className="inline-flex items-center gap-1.5 font-medium text-gold hover:text-[#8a7048]"
               >
                 Back to marketing site
                 <ExternalLink className="h-3.5 w-3.5" />

@@ -7,7 +7,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20",
+        "h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-charcoal placeholder:text-charcoal-light/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20",
         className
       )}
       {...props}
@@ -27,7 +27,7 @@ export function Label({
   return (
     <label
       htmlFor={htmlFor}
-      className={cn("mb-1.5 block text-sm font-medium text-slate-700", className)}
+      className={cn("mb-1.5 block text-sm font-medium text-charcoal", className)}
     >
       {children}
     </label>
@@ -42,7 +42,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20",
+        "h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-charcoal focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20",
         className
       )}
       {...props}
@@ -59,7 +59,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "min-h-[88px] w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20",
+        "min-h-[88px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-charcoal placeholder:text-charcoal-light/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20",
         className
       )}
       {...props}

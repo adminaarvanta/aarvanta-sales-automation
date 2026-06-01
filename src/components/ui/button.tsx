@@ -9,11 +9,11 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-indigo-600 text-white hover:bg-indigo-500 shadow-sm shadow-indigo-600/20",
+    "bg-navy text-white hover:bg-navy-deep shadow-sm shadow-navy/20",
   secondary:
-    "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50",
-  ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
-  danger: "bg-red-600 text-white hover:bg-red-500",
+    "bg-surface text-charcoal ring-1 ring-border hover:bg-canvas",
+  ghost: "text-charcoal-light hover:bg-gold-muted/50 hover:text-charcoal",
+  danger: "bg-red-700 text-white hover:bg-red-600",
 };
 
 const sizes = {
@@ -31,7 +31,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none",
+        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
         variants[variant],
         sizes[size],
         className

@@ -49,38 +49,38 @@ export default async function DashboardPage() {
             value={stats.totalLeads}
             hint={`+${stats.newLeadsToday} today`}
             icon={Users}
-            accent="indigo"
+            accent="navy"
           />
           <StatCard
             label="Qualified pipeline"
             value={stats.qualifiedLeads}
             hint="Qualified + proposal"
             icon={Target}
-            accent="violet"
+            accent="gold"
           />
           <StatCard
             label="Active conversations"
             value={stats.activeConversations}
             hint="Unread threads"
             icon={MessageSquare}
-            accent="amber"
+            accent="charcoal"
           />
           <StatCard
             label="Campaign reply rate"
             value={`${stats.campaignReplyRate}%`}
             hint="Active campaigns"
             icon={TrendingUp}
-            accent="emerald"
+            accent="muted"
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-600">
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200">
-            <Clock className="h-4 w-4 text-indigo-500" />
+        <div className="mt-4 flex flex-wrap gap-4 text-sm text-charcoal-light">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-3 py-2 ring-1 ring-border">
+            <Clock className="h-4 w-4 text-gold" />
             Avg AI response: <strong>{stats.avgResponseMinutes} min</strong>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 ring-1 ring-slate-200">
-            <Calendar className="h-4 w-4 text-emerald-500" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface px-3 py-2 ring-1 ring-border">
+            <Calendar className="h-4 w-4 text-navy" />
             Appointments this week: <strong>{stats.appointmentsThisWeek}</strong>
           </span>
         </div>
@@ -92,7 +92,7 @@ export default async function DashboardPage() {
                 <h2 className="font-semibold text-slate-900">Recent leads</h2>
                 <Link
                   href="/dashboard/leads"
-                  className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
+                  className="text-sm font-medium text-gold hover:text-[#8a7048]"
                 >
                   View all
                 </Link>
@@ -133,7 +133,7 @@ export default async function DashboardPage() {
                 <h2 className="font-semibold text-slate-900">Upcoming appointments</h2>
                 <Link
                   href="/dashboard/appointments"
-                  className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
+                  className="text-sm font-medium text-gold hover:text-[#8a7048]"
                 >
                   Calendar
                 </Link>
@@ -179,7 +179,7 @@ export default async function DashboardPage() {
                       <div className="flex items-center justify-between">
                         <p className="font-medium text-slate-900">{lead?.name}</p>
                         {conv.unreadCount > 0 && (
-                          <Badge className="bg-indigo-500/15 text-indigo-700 ring-indigo-500/30">
+                          <Badge className="bg-navy/10 text-navy ring-navy/20">
                             {conv.unreadCount} new
                           </Badge>
                         )}

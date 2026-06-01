@@ -57,7 +57,7 @@ export default async function LeadDetailPage({
                     <p className="text-xs font-medium uppercase text-slate-400">
                       AI score
                     </p>
-                    <p className="text-3xl font-semibold text-indigo-600">
+                    <p className="text-3xl font-semibold text-gold">
                       {lead.score}
                       <span className="text-lg text-slate-400">/100</span>
                     </p>
@@ -137,14 +137,14 @@ export default async function LeadDetailPage({
               <CardBody className="space-y-3 text-sm">
                 <a
                   href={`mailto:${lead.email}`}
-                  className="flex items-center gap-2 text-slate-700 hover:text-indigo-600"
+                  className="flex items-center gap-2 text-slate-700 hover:text-gold"
                 >
                   <Mail className="h-4 w-4 text-slate-400" />
                   {lead.email}
                 </a>
                 <a
                   href={`tel:${lead.phone}`}
-                  className="flex items-center gap-2 text-slate-700 hover:text-indigo-600"
+                  className="flex items-center gap-2 text-slate-700 hover:text-gold"
                 >
                   <Phone className="h-4 w-4 text-slate-400" />
                   {lead.phone}

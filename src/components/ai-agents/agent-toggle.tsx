@@ -18,7 +18,7 @@ export function AgentToggle({
       onClick={() => toggleAgentAction(agentId)}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors",
-        enabled ? "bg-indigo-600" : "bg-slate-200"
+        enabled ? "bg-gold" : "bg-border"
       )}
     >
       <span

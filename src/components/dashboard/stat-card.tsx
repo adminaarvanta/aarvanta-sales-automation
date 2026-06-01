@@ -7,14 +7,14 @@ interface StatCardProps {
   hint?: string;
   icon: LucideIcon;
   trend?: "up" | "down" | "neutral";
-  accent?: "indigo" | "emerald" | "amber" | "violet";
+  accent?: "navy" | "gold" | "charcoal" | "muted";
 }
 
 const accentStyles = {
-  indigo: "bg-indigo-500/10 text-indigo-600",
-  emerald: "bg-emerald-500/10 text-emerald-600",
-  amber: "bg-amber-500/10 text-amber-600",
-  violet: "bg-violet-500/10 text-violet-600",
+  navy: "bg-navy/10 text-navy",
+  gold: "bg-gold-muted text-gold",
+  charcoal: "bg-charcoal/10 text-charcoal",
+  muted: "bg-canvas text-charcoal-light ring-1 ring-border",
 };
 
 export function StatCard({
@@ -22,17 +22,17 @@ export function StatCard({
   value,
   hint,
   icon: Icon,
-  accent = "indigo",
+  accent = "navy",
 }: StatCardProps) {
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/5">
+    <div className="rounded-xl border border-border bg-surface p-5 shadow-sm shadow-navy/5">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm font-medium text-slate-500">{label}</p>
-          <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
+          <p className="text-sm font-medium text-charcoal-light">{label}</p>
+          <p className="mt-2 text-3xl font-semibold tracking-tight text-navy">
             {value}
           </p>
-          {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
+          {hint && <p className="mt-1 text-xs text-charcoal-light">{hint}</p>}
         </div>
         <div
           className={cn(

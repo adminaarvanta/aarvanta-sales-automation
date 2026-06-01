@@ -47,32 +47,28 @@ export function LoginForm({
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
       <div>
-        <Label htmlFor="email" className="text-slate-300">
-          Email
-        </Label>
+        <Label htmlFor="email">Email</Label>
         <Input
           id="email"
           name="email"
           type="email"
           required
           defaultValue="demo@flowreach.app"
-          className="mt-1 border-slate-700 bg-slate-800 text-white"
+          className="mt-1"
         />
       </div>
       <div>
-        <Label htmlFor="password" className="text-slate-300">
-          Password
-        </Label>
+        <Label htmlFor="password">Password</Label>
         <Input
           id="password"
           name="password"
           type="password"
           required
           defaultValue="demo1234"
-          className="mt-1 border-slate-700 bg-slate-800 text-white"
+          className="mt-1"
         />
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Signing in…" : "Sign in"}
       </Button>

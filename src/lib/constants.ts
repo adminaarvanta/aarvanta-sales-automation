@@ -14,12 +14,12 @@ export const LEAD_STATUS_LABELS: Record<LeadStatus, string> = {
 };
 
 export const LEAD_STATUS_COLORS: Record<LeadStatus, string> = {
-  new: "bg-sky-500/15 text-sky-700 ring-sky-500/30",
-  contacted: "bg-amber-500/15 text-amber-800 ring-amber-500/30",
-  qualified: "bg-violet-500/15 text-violet-800 ring-violet-500/30",
-  proposal: "bg-indigo-500/15 text-indigo-800 ring-indigo-500/30",
-  won: "bg-emerald-500/15 text-emerald-800 ring-emerald-500/30",
-  lost: "bg-slate-500/15 text-slate-600 ring-slate-500/30",
+  new: "bg-navy/10 text-navy ring-navy/20",
+  contacted: "bg-gold-muted text-gold ring-gold/30",
+  qualified: "bg-charcoal/10 text-charcoal ring-charcoal/20",
+  proposal: "bg-gold/15 text-[#8a7048] ring-gold/25",
+  won: "bg-emerald-500/10 text-emerald-800 ring-emerald-500/25",
+  lost: "bg-charcoal-light/10 text-charcoal-light ring-charcoal-light/20",
 };
 
 export const LEAD_SOURCE_LABELS: Record<LeadSource, string> = {
@@ -39,10 +39,10 @@ export const CAMPAIGN_STATUS_LABELS = {
 } as const;
 
 export const CAMPAIGN_STATUS_COLORS = {
-  draft: "bg-slate-500/15 text-slate-600 ring-slate-500/30",
-  active: "bg-emerald-500/15 text-emerald-800 ring-emerald-500/30",
-  paused: "bg-amber-500/15 text-amber-800 ring-amber-500/30",
-  completed: "bg-indigo-500/15 text-indigo-800 ring-indigo-500/30",
+  draft: "bg-charcoal-light/10 text-charcoal-light ring-charcoal-light/20",
+  active: "bg-emerald-500/10 text-emerald-800 ring-emerald-500/25",
+  paused: "bg-gold-muted text-gold ring-gold/30",
+  completed: "bg-navy/10 text-navy ring-navy/20",
 } as const;
 
 export const APPOINTMENT_STATUS_LABELS = {
@@ -53,10 +53,10 @@ export const APPOINTMENT_STATUS_LABELS = {
 } as const;
 
 export const APPOINTMENT_STATUS_COLORS = {
-  scheduled: "bg-sky-500/15 text-sky-700 ring-sky-500/30",
-  completed: "bg-emerald-500/15 text-emerald-800 ring-emerald-500/30",
-  cancelled: "bg-slate-500/15 text-slate-600 ring-slate-500/30",
-  no_show: "bg-rose-500/15 text-rose-800 ring-rose-500/30",
+  scheduled: "bg-navy/10 text-navy ring-navy/20",
+  completed: "bg-emerald-500/10 text-emerald-800 ring-emerald-500/25",
+  cancelled: "bg-charcoal-light/10 text-charcoal-light ring-charcoal-light/20",
+  no_show: "bg-red-500/10 text-red-800 ring-red-500/25",
 } as const;
 
 export const NAV_ITEMS = [

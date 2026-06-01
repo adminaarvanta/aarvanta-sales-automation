@@ -50,7 +50,7 @@ export default async function LeadsPage() {
                       href={`/dashboard/leads/${lead.id}`}
                       className="group"
                     >
-                      <p className="font-medium text-slate-900 group-hover:text-indigo-600">
+                      <p className="font-medium text-slate-900 group-hover:text-gold">
                         {lead.name}
                       </p>
                       <p className="text-sm text-slate-500">
@@ -70,7 +70,7 @@ export default async function LeadsPage() {
                     <div className="flex items-center gap-2">
                       <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-indigo-500"
+                          className="h-full rounded-full bg-gold"
                           style={{ width: `${lead.score}%` }}
                         />
                       </div>

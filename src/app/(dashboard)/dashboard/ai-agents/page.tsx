@@ -23,7 +23,7 @@ const typeConfig: Record<
   follow_up: {
     label: "Follow-up",
     icon: Bot,
-    color: "bg-indigo-500/15 text-indigo-800",
+    color: "bg-navy/10 text-navy",
   },
 };
 

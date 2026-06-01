@@ -32,7 +32,7 @@ export default async function CampaignsPage() {
         <div className="mb-8 grid gap-4 sm:grid-cols-3">
           <Card>
             <CardBody className="flex items-center gap-4 py-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy/10 text-gold">
                 <Megaphone className="h-5 w-5" />
               </div>
               <div>
@@ -128,7 +128,7 @@ export default async function CampaignsPage() {
                         <p className="text-xs text-slate-500">Opened</p>
                       </div>
                       <div>
-                        <p className="text-lg font-semibold text-indigo-600">
+                        <p className="text-lg font-semibold text-gold">
                           {rate}%
                         </p>
                         <p className="text-xs text-slate-500">Replied</p>
@@ -139,7 +139,7 @@ export default async function CampaignsPage() {
                   {campaign.sent > 0 && (
                     <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
                       <div
-                        className="h-full rounded-full bg-indigo-500 transition-all"
+                        className="h-full rounded-full bg-gold transition-all"
                         style={{ width: `${rate}%` }}
                       />
                     </div>

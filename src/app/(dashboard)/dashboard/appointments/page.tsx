@@ -88,7 +88,7 @@ export default async function AppointmentsPage() {
                           {lead ? (
                             <Link
                               href={`/dashboard/leads/${lead.id}`}
-                              className="text-indigo-600 hover:text-indigo-500"
+                              className="text-gold hover:text-[#8a7048]"
                             >
                               {lead.name}
                             </Link>

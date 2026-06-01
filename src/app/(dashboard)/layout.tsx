@@ -12,7 +12,7 @@ export default async function DashboardLayout({
   const [session, workspace] = await Promise.all([auth(), getSessionWorkspace()]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50">
+    <div className="flex h-screen overflow-hidden bg-canvas">
       <Sidebar
         workspaceName={workspace?.name}
         userName={session?.user?.name ?? session?.user?.email}
