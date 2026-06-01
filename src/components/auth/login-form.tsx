@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { use, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo/constants";
 
 export function LoginForm({
   searchParams,
@@ -53,7 +54,7 @@ export function LoginForm({
           name="email"
           type="email"
           required
-          defaultValue="demo@flowreach.app"
+          defaultValue={DEMO_EMAIL}
           className="mt-1"
         />
       </div>
@@ -64,7 +65,7 @@ export function LoginForm({
           name="password"
           type="password"
           required
-          defaultValue="demo1234"
+          defaultValue={DEMO_PASSWORD}
           className="mt-1"
         />
       </div>

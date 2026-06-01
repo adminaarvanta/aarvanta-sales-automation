@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { APP_NAME } from "@/lib/constants";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo/constants";
 import { LoginForm } from "@/components/auth/login-form";
 
 export default function LoginPage({
@@ -27,8 +28,8 @@ export default function LoginPage({
           </p>
           <LoginForm searchParams={searchParams} />
           <p className="mt-6 rounded-lg bg-gold-muted/60 px-3 py-2.5 text-center text-xs text-charcoal-light">
-            Demo: <span className="text-charcoal">demo@flowreach.app</span> /{" "}
-            <span className="text-charcoal">demo1234</span>
+            Demo: <span className="text-charcoal">{DEMO_EMAIL}</span> /{" "}
+            <span className="text-charcoal">{DEMO_PASSWORD}</span>
           </p>
         </div>
 
